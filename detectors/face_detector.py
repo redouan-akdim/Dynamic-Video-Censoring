@@ -22,7 +22,7 @@ class FaceDetector(BaseDetector):
         conf_thres: Confidence threshold for detections
         """
 
-        self.model = YOLO("models/best.pt")
+        self.model = YOLO(model_path)
         self.device = device
         self.conf_thres = conf_thres
 
