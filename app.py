@@ -27,6 +27,12 @@ def main():
     blur_faces = st.checkbox("Gesichter anonymisieren", value=True)
     blur_plates = st.checkbox("Kennzeichen anonymisieren", value=True)
 
+    # Filter technique in form of a dropdown
+    filter_technique = st.selectbox(
+        "Wähle die Filtertechnik",
+        ("Gauß Filter", "Schwärzen", "Mosaik"),
+    )
+    
     st.markdown("---")
 
     # Video Upload
@@ -78,6 +84,7 @@ def main():
                     str(output_path),
                     blur_faces=blur_faces,
                     blur_plates=blur_plates,
+                    filter=filter_technique,
                     progress_callback=progress_callback,
                 )
             except Exception as e:

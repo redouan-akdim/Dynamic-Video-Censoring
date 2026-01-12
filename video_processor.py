@@ -2,7 +2,7 @@
 import cv2
 from typing import Optional, Callable
 
-from anonymizer import gaussian_blur_regions
+from anonymizer import gaussian_blur_regions, blacken_regions, mosaic_regions
 from detectors.face_detector import FaceDetector
 from detectors.plate_detector import PlateDetector
 
@@ -22,6 +22,7 @@ class VideoProcessor:
         output_path: str,
         blur_faces: bool = True,
         blur_plates: bool = True,
+        filter: str = "Gauß Filter",
         progress_callback: Optional[Callable[[int, int], None]] = None,
     ):
         cap = cv2.VideoCapture(input_path)
@@ -51,7 +52,14 @@ class VideoProcessor:
             if blur_plates and self.plate_detector is not None:
                 boxes += self.plate_detector.detect(frame)
 
-            processed = gaussian_blur_regions(frame, boxes)
+            # Apply selected filter
+            if filter == "Gauß Filter":
+                processed = gaussian_blur_regions(frame, boxes)
+            elif filter == "Schwärzen":
+                processed = blacken_regions(frame, boxes)
+            elif filter == "Mosaik":
+                processed = mosaic_regions(frame, boxes)
+
             out.write(processed)
 
             frame_idx += 1
