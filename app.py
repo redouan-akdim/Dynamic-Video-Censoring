@@ -13,9 +13,8 @@ from detectors.plate_detector import PlateDetector
 # Load models just once
 @st.cache_resource
 def load_detectors():
-    # Hier später echte Modelle/Paths angeben
-    face_detector = FaceDetector("models/face_model.pt", device="cpu")
-    plate_detector = PlateDetector("models/license-plate-finetune-v1x.pt", device="cpu")
+    face_detector = FaceDetector("models/face_model.pt", device="auto")
+    plate_detector = PlateDetector("models/license-plate-finetune-v1x.pt", device="auto")
     return face_detector, plate_detector
 
 
@@ -24,7 +23,7 @@ def main():
     st.title("🔒 Dynamic Video Censoring")
     st.write("Gesichter und Kennzeichen in Videos automatisch unkenntlich machen.")
 
-    # Optionen
+    # Options
     blur_faces = st.checkbox("Gesichter anonymisieren", value=True)
     blur_plates = st.checkbox("Kennzeichen anonymisieren", value=True)
 
@@ -45,13 +44,13 @@ def main():
             st.warning("Bitte zuerst ein Video hochladen.")
             return
 
-        # Temporäre Dateien
+        # Temporary files
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir = Path(tmpdir)
             input_path = tmpdir / "input_video"
             output_path = tmpdir / "output_anonymized.mp4"
 
-            # Hochgeladenes Video speichern
+            # Store uploaded video
             with open(input_path, "wb") as f:
                 f.write(uploaded_file.read())
 
@@ -88,12 +87,12 @@ def main():
             status_text.text("Fertig!")
             progress_bar.progress(100)
 
-            # Ausgabe zum Download anbieten
+            # Downloadable video
             with open(output_path, "rb") as f:
                 st.download_button(
                     label="Anonymisiertes Video herunterladen",
                     data=f,
-                    file_name="anonymized_video.mp4",
+                    file_name=f"{uploaded_file.name}-Censored.mp4",
                     mime="video/mp4",
                 )
 
