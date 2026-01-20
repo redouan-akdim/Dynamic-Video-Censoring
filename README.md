@@ -94,7 +94,7 @@ Die Filter werden **nach der Detektion** angewandt, wodurch Detektionsqualität 
 
 ### Evaluation
 
-Die Ergebnisse der Evaluation des fingetunten Modells (face + license plate) im Ordner [`evaluation/`](evaluation/) dokumentiert. Der hierfür genutzte Datensatz befindet sich im Ordner [`evaluation/dataset`](dataset).
+Die Ergebnisse der Evaluation des fingetunten Modells (face + license plate) im Ordner [`evaluation/`](evaluation/) dokumentiert. Der hierfür genutzte Datensatz befindet sich im [`dataset/`](evaluation/dataset) Ordner.
 
 Demonstrationsvideos befinden sich im Ordner.
 
