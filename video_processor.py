@@ -25,6 +25,15 @@ class VideoProcessor:
         filter: str = "Gauß Filter",
         progress_callback: Optional[Callable[[int, int], None]] = None,
     ):
+        """
+        Process a video file with anonymization.
+        input_path: Path to the input video file
+        output_path: Path to the output video file
+        blur_faces: Whether to blur faces
+        blur_plates: Whether to blur license plates
+        filter: Type of filter to apply ("Gauß Filter", "Schwärzen", "Mosaik")
+        progress_callback: Optional callback function for progress bar updates
+        """
         cap = cv2.VideoCapture(input_path)
         if not cap.isOpened():
             raise RuntimeError(f"Kann Video nicht öffnen: {input_path}")

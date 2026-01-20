@@ -11,6 +11,13 @@ def gaussian_blur_regions(
     boxes: List[Box],
     ksize=(51, 51),
 ) -> np.ndarray:
+    """
+    Apply Gaussian blur to ROI in the frame.
+    frame: Input BGR image (numpy array)
+    boxes: List of bounding boxes (x1, y1, x2, y2)
+    ksize: Kernel size for Gaussian blur
+    Returns: Processed image with blurred regions
+    """
     output = frame.copy()
     h, w = frame.shape[:2]
 
@@ -34,6 +41,13 @@ def blacken_regions(
     boxes: List[Box],
     color=(0, 0, 0),
 ) -> np.ndarray:
+    """
+    Blacken ROI in the frame.
+    frame: Input BGR image (numpy array)
+    boxes: List of bounding boxes (x1, y1, x2, y2)
+    color: Color to blacken with (default is black)
+    Returns: Processed image with blackened regions
+    """
     output = frame.copy()
     h, w = frame.shape[:2]
 
@@ -56,6 +70,13 @@ def mosaic_regions(
     boxes: List[Box],
     block_size: int = 10,
 ) -> np.ndarray:
+    """
+    Apply mosaic effect to ROI in the frame.
+    frame: Input BGR image (numpy array)
+    boxes: List of bounding boxes (x1, y1, x2, y2)
+    block_size: Size of mosaic blocks
+    Returns: Processed image with mosaic regions
+    """
     output = frame.copy()
     h, w = frame.shape[:2]
 
