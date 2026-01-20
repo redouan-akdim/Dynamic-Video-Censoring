@@ -1,0 +1,25 @@
+name: video-anonymizer
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch=2.3
+  - torchvision
+  - torchaudio
+  - cpuonly
+
+  # CV & ML
+  - opencv
+  - numpy
+  - pillow
+
+  # Backend
+  - tqdm
+
+  # Streamlit GUI
+  - pip
+  - pip:
+      - streamlit
+      - ultralytics
+      - moviepy
