@@ -21,7 +21,7 @@ class PlateDetector(BaseDetector):
     def __init__(
         self,
         model_path: str,
-        device: str = "auto",            # "auto" | "cpu" | "cuda" | "0"
+        device: str = "cpu",            # "cpu" | "cuda" | "0"
         conf_thres: float = 0.35,
         iou_thres: float = 0.5,
         plate_class_ids: Optional[List[int]] = None,

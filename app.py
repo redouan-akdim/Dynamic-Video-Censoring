@@ -13,8 +13,8 @@ from detectors.plate_detector import PlateDetector
 # Load models just once
 @st.cache_resource
 def load_detectors():
-    face_detector = FaceDetector("models/face_model.pt", device="auto")
-    plate_detector = PlateDetector("models/license-plate-finetune-v1x.pt", device="auto")
+    face_detector = FaceDetector("models/face_model.pt", device="cpu")
+    plate_detector = PlateDetector("models/license-plate-finetune-v1x.pt", device="cpu")
     return face_detector, plate_detector
 
 
